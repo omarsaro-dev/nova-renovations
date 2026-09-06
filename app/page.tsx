@@ -38,7 +38,7 @@ export default function Page() {
     const form = new FormData(event.currentTarget)
     const payload = Object.fromEntries(form.entries())
     try {
-      const url = process.env.NEXT_PUBLIC_N8N_WEBHOOK_URL || 'https://omarasaro.app.n8n.cloud/webhook-test/nova-renovations/lead'
+      const url = process.env.NEXT_PUBLIC_N8N_WEBHOOK_URL || 'https://omarasaro.app.n8n.cloud/webhook/nova-renovations/lead'
       if (url) { const response = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...payload, projectType: 'Residential', location: 'Cairo', source: 'nova-renovations-website', submittedAt: new Date().toISOString() }) }); if (!response.ok) throw new Error('Request failed') }
       await new Promise((resolve) => setTimeout(resolve, 800)); setSubmitted(true)
     } catch { setError('Something went wrong. Please try again or email hello@nova.example.') } finally { setLoading(false) }
