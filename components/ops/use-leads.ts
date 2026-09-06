@@ -50,10 +50,17 @@ export function useLeads(
       })
       const json = await res.json()
       if (!res.ok) throw new Error(json?.message ?? 'Unable to load leads.')
+      const counts = json.counts ?? {}
       setState({
         leads: json.leads ?? [],
         total: json.total ?? 0,
-        counts: json.counts ?? {},
+        counts: {
+          new: counts.new ?? 0,
+          hot: counts.hot ?? 0,
+          warm: counts.warm ?? 0,
+          cold: counts.cold ?? 0,
+          ...counts,
+        },
         services: json.services ?? [],
       })
       setStatus('ready')

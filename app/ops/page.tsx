@@ -57,7 +57,7 @@ export default function OpsOverviewPage() {
     [refresh],
   )
 
-  const total = counts.new + counts.hot + counts.warm + counts.cold
+  const total = (counts.new ?? 0) + (counts.hot ?? 0) + (counts.warm ?? 0) + (counts.cold ?? 0)
 
   return (
     <div className="ops-page">
